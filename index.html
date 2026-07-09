@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isomeria Plana & Propriedades Físicas</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --rose: #C8547A;
+      --rose-l: #FAEDF3;
+      --rose-m: #E8A0B8;
+      --rose-d: #7A1A40;
+      --plum: #7050C0;
+      --plum-l: #EEEBFA;
+      --plum-m: #B8A8E8;
+      --plum-d: #3A2080;
+      --teal: #1A8080;
+      --teal-l: #E0F2F2;
+      --teal-m: #70C0C0;
+      --amber: #A07010;
+      --amber-l: #FBF3DC;
+      --amber-m: #DDB840;
+      --green: #2A6A2A;
+      --green-l: #E5F4E5;
+      --green-m: #80C080;
+      --coral: #B84020;
+      --coral-l: #FBEAE0;
+      --coral-m: #E09070;
+      --ink: #18101E;
+      --ink2: #50445C;
+      --ink3: #948AA4;
+      --bg: #F6F3FA;
+      --white: #FFFFFF;
+      --bd: rgba(24, 16, 30, 0.09);
+      --r: 13px;
+      --r2: 8px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--bd);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      height: 54px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      font-family: 'DM Serif Display', serif;
+      color: var(--rose);
+      font-size: 1.1rem;
+    }
+
+    .topnav {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .topnav a {
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--ink2);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 100px;
+      transition: .14s;
+      white-space: nowrap;
+    }
+
+    .topnav a:hover {
+      background: var(--rose-l);
+      color: var(--rose);
+    }
+
+    .hero {
+      background: linear-gradient(140deg, #FAEDF3 0%, #EEEBFA 55%, #E0F2F2 100%);
+      padding: 2.75rem 1.5rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--bd);
+    }
+
+    .hero-tag {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: .55rem;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      color: var(--ink);
+      margin-bottom: .65rem;
+      line-height: 1.15;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero p {
+      color: var(--ink2);
+      font-size: .9rem;
+      max-width: 520px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .pill {
+      font-size: .76rem;
+      font-weight: 500;
+      padding: 5px 13px;
+      border-radius: 100px;
+      background: var(--white);
+      border: 1px solid var(--bd);
+      color: var(--ink2);
+      text-decoration: none;
+      transition: .14s;
+    }
+
+    .pill:hover {
+      background: var(--rose);
+      color: var(--white);
+      border-color: var(--rose);
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 5rem;
+    }
+
+    .sect {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 62px;
+    }
+
+    .sh {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.3rem;
+      padding-bottom: .6rem;
+      border-bottom: 2px solid var(--rose-l);
+    }
+
+    .sh-ic {
+      font-size: 1.4rem;
+    }
+
+    .sh h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem;
+      color: var(--ink);
+    }
+
+    .sh-badge {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 100px;
+      margin-left: auto;
+    }
+
+    .tp {
+      background: var(--white);
+      border: 1px solid var(--bd);
+      border-radius: var(--r);
+      margin-bottom: .8rem;
+      overflow: hidden;
+      scroll-margin-top: 62px;
+    }
+
+    .tp-h {
+      padding: .9rem 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tp-ic {
+      font-size: 1.15rem;
+    }
+
+    .tp-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.03rem;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .tp-arr {
+      font-size: .88rem;
+      color: var(--ink3);
+      transition: .2s;
+      margin-left: 4px;
+    }
+
+    .tp.open .tp-arr {
+      transform: rotate(90deg);
+    }
+
+    .tp-body {
+      display: none;
+      padding: 0 1.3rem 1.4rem;
+      border-top: 1px solid var(--bd);
+    }
+
+    .tp.open .tp-body {
+      display: block;
+    }
+
+    .blk {
+      margin-top: 1rem;
+    }
+
+    .blbl {
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: .4rem;
+    }
+
+    .def {
+      font-size: .91rem;
+      color: var(--ink2);
+      line-height: 1.7;
+    }
+
+    .def strong {
+      color: var(--ink);
+    }
+
+    /* ISOMERIA PAIRS */
+    .iso-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: .75rem 0;
+    }
+
+    .iso-card {
+      border-radius: var(--r2);
+      padding: .9rem 1.1rem;
+      border: 1px solid var(--bd);
+    }
+
+    .iso-card-title {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin-bottom: .5rem;
+    }
+
+    .iso-formula {
+      font-family: monospace;
+      font-size: .88rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      padding: .4rem .7rem;
+      margin: .3rem 0;
+      display: inline-block;
+    }
+
+    .iso-name {
+      font-size: .78rem;
+      color: var(--ink3);
+      margin-top: .2rem;
+    }
+
+    /* CHAIN VISUAL */
+    .chain-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin: .5rem 0;
+    }
+
+    .chain-atom {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .chain-bond {
+      width: 18px;
+      height: 2px;
+      background: var(--ink3);
+      flex-shrink: 0;
+      margin-bottom: 15px;
+    }
+
+    .chain-label {
+      font-size: .72rem;
+      color: var(--ink3);
+      text-align: center;
+      margin-top: 3px;
+      min-width: 32px;
+    }
+
+    /* MOLECULE SVG DISPLAY */
+    .mol-display {
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: var(--r2);
+      padding: .85rem 1.1rem;
+      margin: .5rem 0;
+      font-family: monospace;
+      font-size: .88rem;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.6;
+    }
+
+    .mol-display .func {
+      color: var(--rose);
+      font-weight: 700;
+    }
+
+    .mol-display .chain {
+      color: var(--plum);
+    }
+
+    /* HIGHLIGHT */
+    .hl {
+      display: flex;
+      gap: 9px;
+      padding: 9px 13px;
+      border-radius: var(--r2);
+      margin: .65rem 0;
+      font-size: .86rem;
+      align-items: flex-start;
+      line-height: 1.55;
+    }
+
+    .hl i {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .hl-rose {
+      background: var(--rose-l);
+      color: var(--rose-d);
+      border: 1px solid var(--rose-m);
+    }
+
+    .hl-amber {
+      background: var(--amber-l);
+      color: var(--amber);
+      border: 1px solid var(--amber-m);
+    }
+
+    .hl-green {
+      background: var(--green-l);
+      color: var(--green);
+      border: 1px solid var(--green-m);
+    }
+
+    .hl-teal {
+      background: var(--teal-l);
+      color: var(--teal);
+      border: 1px solid var(--teal-m);
+    }
+
+    .hl-plum {
+      background: var(--plum-l);
+      color: var(--plum-d);
+      border: 1px solid var(--plum-m);
+    }
+
+    /* TABLE */
+    table.t {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .86rem;
+      margin: .45rem 0;
+    }
+
+    table.t th {
+      background: var(--rose-l);
+      color: var(--rose);
+      font-weight: 600;
+      text-align: left;
+      padding: 7px 11px;
+      font-size: .77rem;
+    }
+
+    table.t td {
+      padding: 7px 11px;
+      border-bottom: 1px solid var(--bd);
+      color: var(--ink2);
+      vertical-align: top;
+    }
+
+    table.t tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.t tr:nth-child(even) td {
+      background: var(--bg);
+    }
+
+    /* INTENSITY SCALE */
+    .int-scale {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: .75rem 0;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .int-item {
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .int-bar {
+      height: 10px;
+      border-radius: 100px;
+      margin: .3rem .5rem;
+    }
+
+    .int-name {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--ink2);
+      line-height: 1.3;
+    }
+
+    .int-ex {
+      font-size: .67rem;
+      color: var(--ink3);
+      margin-top: .15rem;
+    }
+
+    .int-arrow {
+      font-size: 1.4rem;
+      color: var(--rose);
+      flex-shrink: 0;
+      align-self: center;
+      margin: 0 2px;
+      margin-top: -12px;
+    }
+
+    /* TWO COL */
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: .6rem 0;
+    }
+
+    .col {
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: var(--r2);
+      padding: .85rem 1rem;
+    }
+
+    .col-title {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin-bottom: .35rem;
+    }
+
+    /* COMPARISON BOX */
+    .cmp-box {
+      background: var(--white);
+      border: 1px solid var(--bd);
+      border-radius: var(--r);
+      overflow: hidden;
+      margin: .75rem 0;
+    }
+
+    /* POLARITY SCALE */
+    .pol-row {
+      display: flex;
+      align-items: stretch;
+      border-radius: var(--r2);
+      overflow: hidden;
+      margin: .5rem 0;
+      border: 1px solid var(--bd);
+    }
+
+    .pol-cell {
+      flex: 1;
+      padding: .65rem .9rem;
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .pol-cell-title {
+      font-size: .67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: .2rem;
+    }
+
+    /* STEPS */
+    .steps {
+      counter-reset: s;
+      margin: .5rem 0;
+    }
+
+    .step {
+      counter-increment: s;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: .5rem;
+      font-size: .9rem;
+      color: var(--ink2);
+    }
+
+    .step::before {
+      content: counter(s);
+      min-width: 22px;
+      height: 22px;
+      background: var(--rose);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step strong {
+      color: var(--ink);
+    }
+
+    /* MNEMONIC */
+    .mnem {
+      background: linear-gradient(135deg, var(--plum-l), var(--rose-l));
+      border: 1px solid var(--plum-m);
+      border-radius: var(--r2);
+      padding: .9rem 1.1rem;
+      margin: .7rem 0;
+    }
+
+    .mnem-title {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--plum);
+      margin-bottom: .35rem;
+    }
+
+    .mnem-text {
+      font-size: .9rem;
+      color: var(--ink2);
+    }
+
+    .mnem-text strong {
+      color: var(--ink);
+    }
+
+    /* INTER MOLECULE VISUAL */
+    .inter-vis {
+      display: flex;
+      gap: 10px;
+      margin: .6rem 0;
+      flex-wrap: wrap;
+    }
+
+    .inter-mol {
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: var(--r2);
+      padding: .7rem 1rem;
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+    }
+
+    .inter-mol-name {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--rose);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: .3rem;
+    }
+
+    .inter-mol-formula {
+      font-family: monospace;
+      font-size: .82rem;
+      color: var(--ink);
+    }
+
+    .inter-mol-inter {
+      font-size: .75rem;
+      color: var(--ink3);
+      margin-top: .2rem;
+    }
+
+    /* FC */
+    .fc-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .fc-cnt {
+      font-size: .81rem;
+      color: var(--ink3);
+      margin-left: auto;
+    }
+
+    .fc-wrap {
+      height: 200px;
+      perspective: 1200px;
+      cursor: pointer;
+      margin-bottom: .6rem;
+    }
+
+    .fc-inner {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: .46s cubic-bezier(.4, 0, .2, 1);
+      position: relative;
+    }
+
+    .fc-inner.flip {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--r);
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.4rem 2rem;
+      text-align: center;
+    }
+
+    .fc-front {
+      background: linear-gradient(135deg, #FAEDF3, #EEEBFA);
+      border: 1px solid var(--rose-m);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, #EEEBFA, #E0F2F2);
+      border: 1px solid var(--plum-m);
+      transform: rotateY(180deg);
+    }
+
+    .fc-tag {
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: .5rem;
+    }
+
+    .fc-q {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.32;
+    }
+
+    .fc-a {
+      font-size: .88rem;
+      color: var(--ink2);
+      line-height: 1.65;
+    }
+
+    .fc-a strong {
+      color: var(--rose);
+    }
+
+    .fc-hint {
+      font-size: .73rem;
+      color: var(--ink3);
+      text-align: center;
+      margin-bottom: .9rem;
+    }
+
+    .fc-nav {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* QUIZ */
+    .q-prog-wrap {
+      background: var(--bd);
+      border-radius: 100px;
+      height: 5px;
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+    }
+
+    .q-prog {
+      background: var(--rose);
+      height: 100%;
+      border-radius: 100px;
+      transition: .32s;
+    }
+
+    .q-lbl {
+      font-size: .73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--rose);
+      margin-bottom: .38rem;
+    }
+
+    .q-txt {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.12rem;
+      color: var(--ink);
+      margin-bottom: 1.1rem;
+      line-height: 1.35;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 1rem;
+    }
+
+    .q-opt {
+      width: 100%;
+      text-align: left;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .89rem;
+      padding: 9px 14px;
+      border-radius: var(--r2);
+      border: 1.5px solid var(--bd);
+      background: var(--white);
+      color: var(--ink2);
+      cursor: pointer;
+      transition: .14s;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .q-opt:hover {
+      background: var(--rose-l);
+      border-color: var(--rose-m);
+      color: var(--rose-d);
+    }
+
+    .q-opt .ltr {
+      min-width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: var(--ink3);
+      margin-top: 1px;
+    }
+
+    .q-opt.ok {
+      background: var(--green-l);
+      border-color: var(--green);
+      color: var(--green);
+      pointer-events: none;
+    }
+
+    .q-opt.ok .ltr {
+      background: var(--green);
+      color: var(--white);
+      border-color: var(--green);
+    }
+
+    .q-opt.no {
+      background: var(--coral-l);
+      border-color: var(--coral);
+      color: var(--coral);
+      pointer-events: none;
+    }
+
+    .q-opt.no .ltr {
+      background: var(--coral);
+      color: var(--white);
+      border-color: var(--coral);
+    }
+
+    .q-opt.off {
+      pointer-events: none;
+      opacity: .4;
+    }
+
+    .q-fb {
+      font-size: .86rem;
+      padding: 9px 13px;
+      border-radius: var(--r2);
+      margin-bottom: .9rem;
+      display: none;
+      line-height: 1.55;
+    }
+
+    .q-fb.show {
+      display: block;
+    }
+
+    .fb-ok {
+      background: var(--green-l);
+      color: var(--green);
+      border: 1px solid var(--green-m);
+    }
+
+    .fb-no {
+      background: var(--coral-l);
+      color: var(--coral);
+      border: 1px solid var(--coral-m);
+    }
+
+    .score-box {
+      background: linear-gradient(135deg, var(--rose-l), var(--plum-l));
+      border: 1px solid var(--rose-m);
+      border-radius: var(--r);
+      padding: 2.5rem;
+      text-align: center;
+      display: none;
+    }
+
+    .score-box.show {
+      display: block;
+    }
+
+    .sc-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    .sc-sub {
+      font-size: .9rem;
+      color: var(--ink2);
+      margin: .2rem 0 1.2rem;
+    }
+
+    .sc-msg {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 1.4rem;
+    }
+
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .81rem;
+      font-weight: 500;
+      padding: 7px 17px;
+      border-radius: 100px;
+      border: 1px solid var(--bd);
+      background: var(--white);
+      color: var(--ink2);
+      cursor: pointer;
+      transition: .14s;
+    }
+
+    .btn:hover {
+      background: var(--rose-l);
+      color: var(--rose);
+      border-color: var(--rose-m);
+    }
+
+    .btn-p {
+      background: var(--rose);
+      color: var(--white);
+      border-color: var(--rose);
+    }
+
+    .btn-p:hover {
+      background: var(--rose-d);
+      border-color: var(--rose-d);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: .77rem;
+    }
+
+    /* TAG BADGE ON CARDS */
+    .func-tag {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      margin: .2rem .2rem .2rem 0;
+    }
+
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--bd);
+      text-align: center;
+      padding: 1.2rem;
+      font-size: .76rem;
+      color: var(--ink3);
+    }
+
+    @media(max-width: 620px) {
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+
+      .topnav {
+        display: none;
+      }
+
+      main {
+        padding: 1.2rem .9rem 3rem;
+      }
+
+      .two,
+      .iso-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">🌸 Química Orgânica</div>
+    <nav class="topnav">
+      <a href="#isomeria">Isomeria Plana</a>
+      <a href="#propriedades">Prop. Físicas</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div class="hero-tag">Química Orgânica · Teste</div>
+    <h1>Isomeria Plana &<br><em>Propriedades Físicas</em></h1>
+    <p>Isomeria de função, cadeia, posição e metameria — mais temperatura de fusão/ebulição e solubilidade dos compostos orgânicos.</p>
+    <div class="pill-row">
+      <a class="pill" href="#iso-funcao">Isomeria de Função</a>
+      <a class="pill" href="#iso-cadeia">De Cadeia</a>
+      <a class="pill" href="#iso-posicao">De Posição</a>
+      <a class="pill" href="#metameria">Metameria</a>
+      <a class="pill" href="#tf-te">T.F. e T.E.</a>
+      <a class="pill" href="#solubilidade">Solubilidade</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="sect" id="isomeria">
+      <div class="sh">
+        <span class="sh-ic">🔄</span>
+        <h2>Isomeria Plana (ou de Constituição)</h2>
+        <span class="sh-badge" style="background:var(--rose-l);color:var(--rose)">4 tipos</span>
+      </div>
+
+      <div class="tp open">
+        <div class="tp-h" onclick="tog(this)">
+          <span class="tp-ic">📌</span>
+          <span class="tp-title">O que é Isomeria</span>
+          <span class="tp-arr">›</span>
+        </div>
+        <div class="tp-body">
+          <div class="blk">
+            <p class="def"><strong>Isômeros</strong> são compostos diferentes que possuem a <strong>mesma fórmula molecular</strong> (mesmo número de cada átomo), mas estruturas distintas.</p>
+            <div class="hl hl-amber"><i>💡</i><span>Mesma fórmula molecular → estruturas diferentes → propriedades diferentes. A isomeria plana (ou de constituição) é a que cai no ensino médio. Não confunda com isomeria espacial (não cai).</span></div>
+            <div class="blbl" style="margin-top:.75rem">Os 4 tipos de Isomeria Plana</div>
+            <table class="t">
+              <tr>
+                <th>Tipo</th>
+                <th>O que muda</th>
+              </tr>
+              <tr>
+                <td><strong>1. De Função</strong></td>
+                <td>Funções orgânicas diferentes (ex: álcool ↔ éter)</td>
+              </tr>
+              <tr>
+                <td><strong>2. De Cadeia</strong></td>
+                <td>Tipo/estrutura da cadeia (linear ↔ ramificada, aberta ↔ fechada)</td>
+              </tr>
+              <tr>
+                <td><strong>3. De Posição</strong></td>
+                <td>Mesma função e cadeia, mas o grupo funcional muda de lugar</td>
+              </tr>
+              <tr>
+                <td><strong>4. Metameria</strong></td>
+                <td>Cadeia heterogênea: compensação de carbonos ao redor do heteroátomo</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp open" id="iso-funcao">
+        <div class="tp-h" onclick="tog(this)">
+          <span class="tp-ic">⚗️</span>
+          <span class="tp-title">1. Isomeria de Função</span>
+          <span class="tp-arr">›</span>
+        </div>
+        <div class="tp-body">
+          <div class="blk">
+            <div class="blbl">Definição</div>
+            <p class="def">Os isômeros possuem a mesma fórmula molecular mas pertencem a <strong>funções orgânicas diferentes</strong>.</p>
+            <div class="blbl" style="margin-top:1rem">Par 1 — Álcool ↔ Éter</div>
+            <p class="def" style="margin-bottom:.6rem">Mesma fórmula molecular, grupos funcionais opostos.</p>
+            <div class="iso-pair">
+              <div class="iso-card" style="background:var(--rose-l);border-color:var(--rose-m)">
+                <div class="iso-card-title" style="color:var(--rose)">🍶 Álcool</div>
+                <div class="mol-display">H₃C — <span class="func">C</span> — <span class="func">OH</span> <span style="color:var(--ink3)"> H₂</span></div>
+                <div class="iso-formula">CH₃CH₂OH</div>
+                <div class="iso-name">etanol · fórmula C₂H₆O</div>
+                <div class="iso-name" style="margin-top:.3rem;color:var(--rose-d)">Tem interação de H → maior T.E.</div>
+              </div>
+              <div class="iso-card" style="background:var(--plum-l);border-color:var(--plum-m)">
+                <div class="iso-card-title" style="color:var(--plum)">🫧 Éter</div>
+                <div class="mol-display">H₃C — <span class="func">O</span> — CH₃</div>
+                <div class="iso-formula">CH₃OCH₃</div>
+                <div class="iso-name">metoximetano · fórmula C₂H₆O</div>
+                <div class="iso-name" style="margin-top:.3rem;color:var(--plum-d)">Sem int. de H → menor T.E.</div>
+              </div>
+            </div>
+            <div class="blbl" style="margin-top:1rem">Par 2 — Aldeído ↔ Cetona</div>
+            <div class="iso-pair">
+              <div class="iso-card" style="background:var(--amber-l);border-color:var(--amber-m)">
+                <div class="iso-card-title" style="color:var(--amber)">🌾 Aldeído</div>
+                <div class="mol-display">H₃C — CH₂ — <span class="func">CHO</span></div>
+                <div class="iso-formula">C₃H₆O — propanal</div>
+                <div class="iso-name">Carbonila na extremidade da cadeia</div>
+              </div>
+              <div class="iso-card" style="background:var(--teal-l);border-color:var(--teal-m)">
+                <div class="iso-card-title" style="color:var(--teal)">💎 Cetona</div>
+                <div class="mol-display">H₃C — <span class="func">C=O</span> — CH₃</div>
+                <div class="iso-formula">C₃H₆O — propan-2-ona</div>
+                <div class="iso-name">Carbonila no interior da cadeia</div>
+              </div>
+            </div>
+            <div class="blbl" style="margin-top:1rem">Par 3 — Ácido Carboxílico ↔ Éster</div>
+            <div class="iso-pair">
+              <div class="iso-card" style="background:var(--rose-l);border-color:var(--rose-m)">
+                <div class="iso-card-title" style="color:var(--rose)">🍋 Ácido Carboxílico</div>
+                <div class="mol-display">H₃C — CH₂ — <span class="func">COOH</span></div>
+                <div class="iso-formula">C₃H₆O₂ — ácido propanoico</div>
+                <div class="iso-name">Grupo —COOH · mais ácido</div>
+              </div>
+              <div class="iso-card" style="background:var(--green-l);border-color:var(--green-m)">
+                <div class="iso-card-title" style="color:var(--green)">🍓 Éster</div>
+                <div class="mol-display">H₃C — <span class="func">COO</span> — CH₃</div>
+                <div class="iso-formula">C₃H₆O₂ — acetato de metila</div>
+                <div class="iso-name">Grupo —COO— · aroma de frutas</div>
+              </div>
+            </div>
+            <div class="hl hl-rose" style="margin-top:.75rem"><i>⚠️</i><span><strong>Na prova:</strong> verifique a fórmula molecular dos dois compostos. Se for igual e as funções forem diferentes → isômeros de função.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp" id="iso-cadeia">
+        <div class="tp-h" onclick="tog(this)">
+          <span class="tp-ic">🔗</span>
+          <span class="tp-title">2. Isomeria de Cadeia</span>
+          <span class="tp-arr">›</span>
+        </div>
+        <div class="tp-body">
+          <div class="blk">
+            <div class="blbl">Definição</div>
+            <p class="def">Mesma função orgânica e mesma fórmula molecular, mas a <strong>estrutura da cadeia carbônica é diferente</strong>.</p>
+            <div class="blbl" style="margin-top:.9rem">Tipos de variação de cadeia</div>
+            <div class="iso-pair">
+              <div class="iso-card" style="background:var(--plum-l);border-color:var(--plum-m)">
+                <div class="iso-card-title" style="color:var(--plum)">Linear ↔ Ramificada</div>
+                <p class="def" style="font-size:.84rem">Mesma quantidade de C, mas distribuídos de forma diferente.</p>
+                <div class="mol-display" style="margin-top:.4rem"><span class="chain">C—C—C—C—C</span> <span style="color:var(--ink3)">pentano</span><span class="chain"> C—C—C—C</span><span class="chain"> |</span><span class="chain"> C</span> <span style="color:var(--ink3)">2-metilbutano</span></div>
+              </div>
+              <div class="iso-card" style="background:var(--teal-l);border-color:var(--teal-m)">
+                <div class="iso-card-title" style="color:var(--teal)">Aberta ↔ Fechada</div>
+                <p class="def" style="font-size:.84rem">Cadeia aberta (acíclica) vs cadeia fechada (cíclica).</p>
+                <div class="mol-display" style="margin-top:.4rem"><span class="chain">C—C—C—C</span> <span style="color:var(--ink3)">butano</span><span style="color:var(--ink3)">□ ciclobutano</span></div>
+              </div>
+            </div>
+            <div class="hl hl-plum"><i>💡</i><span>Fique atento: cadeia cíclica (anel) tem 2 H a menos que a cadeia aberta de mesmo número de carbonos. Por isso têm a mesma fórmula molecular.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp" id="iso-posicao">
+        <div class="tp-h" onclick="tog(this)">
+          <span class="tp-ic">📍</span>
+          <span class="tp-title">3. Isomeria de Posição</span>
+          <span class="tp-arr">›</span>
+        </div>
+        <div class="tp-body">
+          <div class="blk">
+            <div class="blbl">Definição</div>
+            <p class="def">Mesma função e mesma cadeia, mas um <strong>grupo funcional ou insaturação muda de posição</strong> na cadeia.</p>
+            <div class="blbl" style="margin-top:.9rem">Exemplos</div>
+            <div class="iso-pair">
+              <div class="iso-card" style="background:var(--rose-l);border-color:var(--rose-m)">
+                <div class="iso-card-title" style="color:var(--rose)">Álcool — OH muda de lugar</div>
+                <div class="mol-display">C—<span class="func">C(OH)</span>—C—C <span style="color:var(--ink3)">butan-2-ol</span>C—C—<span class="func">C(OH)</span>—C <span style="color:var(--ink3)">butan-3-ol</span></div>
+                <div class="iso-name">Fórmula C₄H₁₀O nos dois casos</div>
+              </div>
+              <div class="iso-card" style="background:var(--amber-l);border-color:var(--amber-m)">
+                <div class="iso-card-title" style="color:var(--amber)">Dupla ligação muda de lugar</div>
+                <div class="mol-display">C=C—C—C <span style="color:var(--ink3)">but-1-eno</span>C—C=C—C <span style="color:var(--ink3)">but-2-eno</span></div>
+                <div class="iso-name">Fórmula C₄H₈ nos dois casos</div>
+              </div>
+            </div>
+            <div class="hl hl-amber"><i>💡</i><span>Dica rápida: se a função é <strong>igual</strong> e a cadeia é <strong>igual</strong>, mas a posição do grupo (OH, dupla, tripla, etc.) mudou → isomeria de posição.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp" id="metameria">
+        <div class="tp-h" onclick="tog(this)">
+          <span class="tp-ic">⚖️</span>
+          <span class="tp-title">4. Metameria</span>
+          <span class="tp-arr">›</span>
+        </div>
+        <div class="tp-body">
+          <div class="blk">
+            <div class="blbl">Definição (direto do caderno)</div>
+            <p class="def">Ocorre em <strong>cadeias heterogêneas</strong> (com heteroátomo: O, N, S...), quando surge uma <strong>compensação entre carbonos ao redor do heteroátomo</strong>. A mesma fórmula molecular pode ter distribuições diferentes de carbonos em cada lado do heteroátomo.</p>
+            <div class="blbl" style="margin-top:.9rem">Exemplo com éteres (do caderno)</div>
+            <div class="iso-pair">
+              <div class="iso-card" style="background:var(--plum-l);border-color:var(--plum-m)">
+                <div class="iso-card-title" style="color:var(--plum)">Etóxi-etano</div>
+                <div class="mol-display">CH₃—CH₂—<span class="func">O</span>—CH₂—CH₃</div>
+                <div class="iso-name">2C + O + 2C — metoxietano C₄H₁₀O</div>
+              </div>
+              <div class="iso-card" style="background:var(--teal-l);border-color:var(--teal-m)">
+                <div class="iso-card-title" style="color:var(--teal)">Metóxi-propano</div>
+                <div class="mol-display">CH₃—<span class="func">O</span>—CH₂—CH₂—CH₃</div>
+                <div class="iso-name">1C + O + 3C — metoxipropano C₄H₁₀O</div>
+              </div>
+            </div>
+            <div class="blbl" style="margin-top:.75rem">Exemplo com ésteres (do caderno)</div>
+            <div class="iso-pair">
+              <div class="iso-card" style="background:var(--amber-l);border-color:var(--amber-m)">
+                <div class="iso-card-title" style="color:var(--amber)">Propanoato de etila</div>
+                <div class="mol-display">CH₃CH₂—<span class="func">COO</span>—CH₂CH₃</div>
+                <div class="iso-name">2C + COO + 2C</div>
+              </div>
+              <div class="iso-card" style="background:var(--green-l);border-color:var(--green-m)">
+                <div class="iso-card-title" style="color:var(--green)">Butanoato de propila</div>
+                <div class="mol-display">CH₃CH₂CH₂—<span class="func">COO</span>—CH₂CH₂CH₃</div>
+                <div class="iso-name">3C + COO + 3C</div>
+              </div>
+            </div>
+            <div class="hl hl-rose"><i>⚠️</i><span><strong>Ponto-chave da metameria:</strong> os dois compostos têm <strong>a mesma função e a mesma fórmula molecular</strong>, mas diferem no número de C de cada lado do heteroátomo. É um subtipo especial da isomeria de cadeia/posição aplicado a éteres e ésteres.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp">
+        <div class="tp-h" onclick="tog(this)">
+          <span class="tp-ic">📋</span>
+          <span class="tp-title">Resumo — Como Identificar na Prova</span>
+          <span class="tp-arr">›</span>
+        </div>
+        <div class="tp-body">
+          <div class="blk">
+            <div class="steps">
+              <div class="step">Confira se as <strong>fórmulas moleculares são iguais</strong>. Se não forem, não são isômeros.</div>
+              <div class="step">Verifique as <strong>funções</strong>. Funções diferentes → <strong>isomeria de função</strong>.</div>
+              <div class="step">Se a função é igual, veja a <strong>cadeia</strong>. Linear vs ramificada / aberta vs fechada → <strong>isomeria de cadeia</strong>.</div>
+              <div class="step">Mesma cadeia e função, mas <strong>posição do grupo muda</strong> → <strong>isomeria de posição</strong>.</div>
+              <div class="step">Cadeia com heteroátomo, compensação de C em cada lado → <strong>metameria</strong>.</div>
+            </div>
+            <div class="hl hl-green"><i>✅</i><span>Na prova, geralmente pedem: "são isômeros?" (compare fórmulas moleculares) ou "qual tipo de isomeria?" (siga os passos acima).</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sect" id="propriedades">
+      <div class="sh">
+        <span class="sh-ic">🌡️</span>
+        <h2>Propriedades Físicas dos Compostos Orgânicos</h2>
+        <span class="sh-badge" style="background:var(--plum-l);color:var(--plum)">T.F. · T.E. · Solubilidade</span>
+      </div>
+
+      <div class="tp open" id="tf-te">
+        <div class="tp-h" onclick="tog(this)">
+          <span class="tp-ic">🔥</span>
+          <span class="tp-title">Temperatura de Fusão e Ebulição (T.F. e T.E.)</span>
+          <span class="tp-arr">›</span>
+        </div>
+        <div class="tp-body">
+          <div class="blk">
+            <p class="def">Para comparar T.F. e T.E. entre compostos orgânicos, observamos <strong>3 fatores em ordem de importância</strong>:</p>
+
+            <div class="blbl" style="margin-top:1rem">Fator 1 — Interação Molecular (mais importante)</div>
+            <p class="def">Interações mais intensas → <strong>maiores T.F. e T.E.</strong></p>
+            <div class="blbl" style="margin-top:.6rem">Ordem de intensidade crescente (do caderno):</div>
+            <div style="background:var(--bg);border:1px solid var(--bd);border-radius:var(--r2);padding:1rem 1.1rem;margin:.5rem 0;overflow-x:auto">
+              <div style="display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:600px">
+                <div style="text-align:center;flex:1">
+                  <div style="background:var(--ink3);height:28px;border-radius:6px;margin-bottom:4px;opacity:.3"></div>
+                  <div style="font-size:.72rem;font-weight:700;color:var(--ink3)">D.I.</div>
+                  <div style="font-size:.67rem;color:var(--ink3)">Dipolo induzido/<br>instantâneo</div>
+                </div>
+                <div style="font-size:1.2rem;color:var(--rose);flex-shrink:0">‹</div>
+                <div style="text-align:center;flex:1">
+                  <div style="background:var(--plum);height:38px;border-radius:6px;margin-bottom:4px;opacity:.45"></div>
+                  <div style="font-size:.72rem;font-weight:700;color:var(--plum)">D.P.</div>
+                  <div style="font-size:.67rem;color:var(--ink3)">Dipolo permanente<br>(polar)</div>
+                </div>
+                <div style="font-size:1.2rem;color:var(--rose);flex-shrink:0">‹</div>
+                <div style="text-align:center;flex:1">
+                  <div style="background:var(--rose);height:52px;border-radius:6px;margin-bottom:4px;opacity:.6"></div>
+                  <div style="font-size:.72rem;font-weight:700;color:var(--rose)">Int. de H</div>
+                  <div style="font-size:.67rem;color:var(--ink3)">Ligação de H<br>(apolar)</div>
+                </div>
+                <div style="font-size:1.2rem;color:var(--rose);flex-shrink:0">‹</div>
+                <div style="text-align:center;flex:1">
+                  <div style="background:var(--rose-d);height:70px;border-radius:6px;margin-bottom:4px"></div>
+                  <div style="font-size:.72rem;font-weight:700;color:var(--rose-d)">Íon-Dipolo</div>
+                  <div style="font-size:.67rem;color:var(--ink3)">Maior força<br>intermolecular</div>
+                </div>
+              </div>
+              <div style="text-align:center;font-size:.72rem;color:var(--rose);font-weight:600;margin-top:.5rem">↑ T.F. e T.E. crescem nessa direção →</div>
+            </div>
+            <div class="blbl" style="margin-top:.9rem">Exemplo do caderno (comparando interações)</div>
+            <div class="inter-vis">
+              <div class="inter-mol">
+                <div class="inter-mol-name" style="color:var(--rose)">Maior T.E.</div>
+                <div class="inter-mol-formula">H₃C—C—OH<br><span style="font-size:.72rem;color:var(--ink3)"> H₂</span></div>
+                <div class="inter-mol-inter">✅ Interação de H<br><span style="font-size:.67rem">(H ligado ao O)</span></div>
+              </div>
+              <div style="font-size:1.5rem;align-self:center;color:var(--rose);flex-shrink:0">&gt;</div>
+              <div class="inter-mol">
+                <div class="inter-mol-name" style="color:var(--plum)">Menor T.E.</div>
+                <div class="inter-mol-formula">H₃C—O—CH₃</div>
+                <div class="inter-mol-inter">D.P. apenas<br><span style="font-size:.67rem">(sem H no O)</span></div>
+              </div>
+            </div>
+            <p class="def" style="font-size:.82rem;color:var(--ink3)">Mesma fórmula C₂H₆O, mas o álcool tem ligação de H (mais forte) → maior T.E. que o éter (dipolo permanente apenas).</p>
+            <div class="hl hl-rose" style="margin-top:.75rem"><i>⚠️</i><span><strong>Interação de H ocorre quando</strong> o H está ligado diretamente a <strong>F, O ou N</strong> (elementos muito eletronegativos). Exemplo: álcoois (OH), aminas (NH), ácidos carboxílicos (COOH).</span></div>
+
+            <div class="blbl" style="margin-top:1.25rem">Fator 2 — Massa Molar</div>
+            <p class="def">Quando dois compostos têm <strong>interações moleculares iguais</strong>, o de <strong>maior massa molar</strong> tem maiores T.F. e T.E.</p>
+            <div style="background:var(--bg);border:1px solid var(--bd);border-radius:var(--r2);padding:.75rem 1rem;margin:.5rem 0;font-size:.88rem">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <div style="text-align:center;flex:1;min-width:80px">
+                  <div style="font-size:1.1rem">⛰️⛰️</div>
+                  <div style="font-size:.78rem;font-weight:600;color:var(--ink)">Maior cadeia</div>
+                  <div style="font-size:.72rem;color:var(--ink3)">maior massa</div>
+                </div>
+                <div style="font-size:1.5rem;color:var(--rose)">&gt;</div>
+                <div style="text-align:center;flex:1;min-width:80px">
+                  <div style="font-size:1.1rem">⛰️</div>
+                  <div style="font-size:.78rem;font-weight:600;color:var(--ink)">Menor cadeia</div>
+                  <div style="font-size:.72rem;color:var(--ink3)">menor massa</div>
+                </div>
+              </div>
+              <div style="font-size:.8rem;color:var(--ink3);margin-top:.5rem;text-align:center">Ex. do caderno: butano &gt; propano (mesma interação D.I., mas butano tem maior massa)</div>
+            </div>
+
+            <div class="blbl" style="margin-top:1.25rem">Fator 3 — Superfície de Contato</div>
+            <p class="def">Quando massa e interações são iguais, o composto com <strong>maior superfície de contato</strong> (cadeia mais linear = mais "espalhada") tem maiores T.F. e T.E. Cadeia ramificada = menor superfície.</p>
+            <div style="background:var(--bg);border:1px solid var(--bd);border-radius:var(--r2);padding:.75rem 1rem;margin:.5rem 0;font-size:.88rem">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <div style="text-align:center;flex:1;min-width:100px">
+                  <div style="font-size:.78rem;font-weight:600;color:var(--green)">Heptano (linear)</div>
+                  <div style="font-family:monospace;font-size:.8rem;color:var(--ink)">C—C—C—C—C—C—C</div>
+                  <div style="font-size:.72rem;color:var(--ink3)">Maior superfície de contato</div>
+                </div>
+                <div style="font-size:1.5rem;color:var(--rose)">&gt;</div>
+                <div style="text-align:center;flex:1;min-width:100px">
+                  <div style="font-size:.78rem;font-weight:600;color:var(--amber)">2,3-dimetilpentano</div>
+                  <div style="font-family:monospace;font-size:.75rem;color:var(--ink)">C—C—C—C—C<br>&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;|<br>&nbsp;&nbsp;C&nbsp;&nbsp;&nbsp;C</div>
+                  <div style="font-size:.72rem;color:var(--ink3)">Menor superfície (ramificada)</div>
+                </div>
+              </div>
+            </div>
+            <div class="hl hl-amber"><i>💡</i><span><strong>Resumo da ordem de análise:</strong> 1º compare interações. Se iguais → 2º compare massas. Se iguais → 3º compare superfície de contato. Nunca pule etapas!</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp" id="solubilidade">
+        <div class="tp-h" onclick="tog(this)">
+          <span class="tp-ic">💧</span>
+          <span class="tp-title">Solubilidade</span>
+          <span class="tp-arr">›</span>
+        </div>
+        <div class="tp-body">
+          <div class="blk">
+            <div class="blbl">Regra geral</div>
+            <div class="pol-row">
+              <div class="pol-cell" style="background:var(--teal-l);color:var(--teal)">
+                <div class="pol-cell-title">Polar</div>
+                <div style="font-size:.88rem">dissolve em</div>
+                <div style="font-size:1rem;font-weight:700">Polar</div>
+                <div style="font-size:.78rem;margin-top:.2rem">Água (H₂O) dissolve álcoois, ácidos, etc.</div>
+              </div>
+              <div style="align-self:center;font-size:1.5rem;color:var(--ink3);padding:.5rem;flex-shrink:0">|</div>
+              <div class="pol-cell" style="background:var(--amber-l);color:var(--amber)">
+                <div class="pol-cell-title">Apolar</div>
+                <div style="font-size:.88rem">dissolve em</div>
+                <div style="font-size:1rem;font-weight:700">Apolar</div>
+                <div style="font-size:.78rem;margin-top:.2rem">Derivados de petróleo (gasolina, éter) dissolvem gorduras</div>
+              </div>
+            </div>
+            <div class="blbl" style="margin-top:1rem">OBS. importantes (do caderno)</div>
+            <div style="background:var(--bg);border:1px solid var(--bd);border-radius:var(--r2);padding:1rem 1.1rem;margin:.5rem 0">
+              <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:.75rem;font-size:.88rem;color:var(--ink2)">
+                <span style="color:var(--rose);font-size:1rem;flex-shrink:0">●</span>
+                <div><strong style="color:var(--ink)">Cada interação de H</strong> consegue polarizar (tornar hidrofílica) até <strong>3 carbonos</strong> da cadeia orgânica.</div>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--ink2)">
+                <span style="color:var(--rose);font-size:1rem;flex-shrink:0">●</span>
+                <div><strong style="color:var(--ink)">Cada dipolo/dipolo</strong> consegue polarizar até <strong>2 carbonos</strong> da cadeia.</div>
+              </div>
+            </div>
+            <p class="def" style="margin-top:.6rem;font-size:.86rem">Isso explica por que o <strong>etanol (2C) é completamente miscível em água</strong>, mas o <strong>hexanol (6C) não é muito solúvel</strong> — a parte hidrocarbônica apolar começa a dominar.</p>
+            <div class="blbl" style="margin-top:1rem">Aplicando na prova (exemplo do caderno)</div>
+            <div style="background:var(--rose-l);border:1px solid var(--rose-m);border-radius:var(--r2);padding:.9rem 1rem;margin:.5rem 0">
+              <p style="font-size:.88rem;color:var(--rose-d);font-weight:600;margin-bottom:.4rem">Questão: qual molécula tem maior solubilidade em água?</p>
+              <div class="iso-pair" style="margin-top:.5rem">
+                <div class="iso-card" style="background:var(--white)">
+                  <div class="iso-card-title" style="color:var(--rose)">I) H₃C—C(OH)—CH₃ (propan-2-ol)</div>
+                  <p style="font-size:.82rem;color:var(--ink2)">Interação de H → 3C polarizados → solúvel ✅</p>
+                </div>
+                <div class="iso-card" style="background:var(--white)">
+                  <div class="iso-card-title" style="color:var(--plum)">IV) Álcool com cadeia curta + OH</div>
+                  <p style="font-size:.82rem;color:var(--ink2)">Interação de H → solúvel ✅</p>
+                </div>
+              </div>
+              <p style="font-size:.82rem;color:var(--rose-d);margin-top:.4rem">Cetonas e aldeídos: dipolo permanente → polariza 2C. Se tiver mais de 2C na cadeia "do lado apolar", começa a perder solubilidade.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp">
+        <div class="tp-h" onclick="tog(this)">
+          <span class="tp-ic">📊</span>
+          <span class="tp-title">Tabela Comparativa — Funções e Propriedades</span>
+          <span class="tp-arr">›</span>
+        </div>
+        <div class="tp-body">
+          <div class="blk">
+            <table class="t">
+              <tr>
+                <th>Função</th>
+                <th>Interação</th>
+                <th>T.E. relativa</th>
+                <th>Solubilidade em H₂O</th>
+              </tr>
+              <tr>
+                <td><strong>Ácido carboxílico</strong></td>
+                <td>Int. de H (COOH)</td>
+                <td>Muito alta</td>
+                <td>Boa (cadeias curtas)</td>
+              </tr>
+              <tr>
+                <td><strong>Álcool</strong></td>
+                <td>Int. de H (OH)</td>
+                <td>Alta</td>
+                <td>Boa (cadeias curtas)</td>
+              </tr>
+              <tr>
+                <td><strong>Aldeído / Cetona</strong></td>
+                <td>Dipolo permanente (C=O)</td>
+                <td>Média</td>
+                <td>Razoável (até 2C)</td>
+              </tr>
+              <tr>
+                <td><strong>Éter</strong></td>
+                <td>Dipolo permanente (C–O–C)</td>
+                <td>Média-baixa</td>
+                <td>Razoável (cadeias curtas)</td>
+              </tr>
+              <tr>
+                <td><strong>Alcano / Alceno</strong></td>
+                <td>Dipolo induzido</td>
+                <td>Baixa</td>
+                <td>Insolúvel (apolar)</td>
+              </tr>
+            </table>
+            <div class="hl hl-rose"><i>⚠️</i><span><strong>Ácido carboxílico &gt; álcool</strong> em T.E. para cadeias semelhantes porque o COOH pode fazer <em>duas</em> interações de H por molécula (do C=O e do OH).</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sect" id="flashcards">
+      <div class="sh">
+        <span class="sh-ic">🃏</span>
+        <h2>Flashcards</h2>
+        <span class="sh-badge" style="background:var(--green-l);color:var(--green)">Memorização</span>
+      </div>
+      <div class="fc-bar">
+        <button class="btn btn-sm" onclick="fcShuf()">🔀 Embaralhar</button>
+        <button class="btn btn-sm" onclick="fcReset()">↩ Reiniciar</button>
+        <span class="fc-cnt" id="fc-cnt">1 / 20</span>
+      </div>
+      <div class="fc-wrap" onclick="fcFlip()">
+        <div class="fc-inner" id="fc-in">
+          <div class="fc-face fc-front">
+            <div class="fc-tag">Pergunta</div>
+            <div class="fc-q" id="fc-q"></div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">Resposta</div>
+            <div class="fc-a" id="fc-a"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-hint">Clique no card para ver a resposta</div>
+      <div class="fc-nav">
+        <button class="btn" onclick="fcPrev()">← Anterior</button>
+        <button class="btn btn-p" onclick="fcNext()">Próximo →</button>
+      </div>
+    </section>
+
+    <section class="sect" id="quiz">
+      <div class="sh">
+        <span class="sh-ic">🧪</span>
+        <h2>Quiz</h2>
+        <span class="sh-badge" style="background:var(--rose-l);color:var(--rose)">20 questões</span>
+      </div>
+      <div class="q-prog-wrap">
+        <div class="q-prog" id="qprog" style="width:5%"></div>
+      </div>
+      <div class="q-lbl" id="qlbl">Questão 1 de 20</div>
+      <div class="q-txt" id="qtxt"></div>
+      <div class="q-opts" id="qopts"></div>
+      <div class="q-fb" id="qfb"></div>
+      <div style="display:flex;justify-content:flex-end"><button class="btn btn-p" id="qnxt" style="display:none" onclick="qNext()">Próxima →</button></div>
+      <div class="score-box" id="scbox">
+        <div class="sc-num" id="scnum">0</div>
+        <div class="sc-sub" id="scsub"></div>
+        <div class="sc-msg" id="scmsg"></div>
+        <button class="btn btn-p" onclick="qRestart()">🔄 Refazer</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Química Orgânica · Isomeria Plana & Propriedades Físicas · Ensino Médio</footer>
+
+  <script>
+    // ACCORDION
+    function tog(h) {
+      const c = h.parentElement;
+      c.classList.toggle('open');
+      c.querySelector('.tp-body').style.display = c.classList.contains('open') ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('.tp').forEach(c => {
+      c.querySelector('.tp-body').style.display = c.classList.contains('open') ? 'block' : 'none';
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (!t) return;
+        e.preventDefault();
+        t.scrollIntoView({ behavior: 'smooth' });
+        if (t.classList.contains('tp') && !t.classList.contains('open')) {
+          t.classList.add('open');
+          t.querySelector('.tp-body').style.display = 'block';
+        }
+      });
+    });
+
+    // FLASHCARDS
+    const fcData = [
+      { q: "O que são isômeros?", a: "Compostos <strong>diferentes</strong> com a mesma <strong>fórmula molecular</strong>. Mesmos átomos, estruturas distintas, propriedades diferentes." },
+      { q: "Quais são os 4 tipos de isomeria plana?", a: "<strong>1. Função</strong> (funções diferentes)<br><strong>2. Cadeia</strong> (estrutura da cadeia diferente)<br><strong>3. Posição</strong> (grupo muda de lugar)<br><strong>4. Metameria</strong> (compensação ao redor do heteroátomo)" },
+      { q: "CH₃CH₂OH e CH₃OCH₃ têm a mesma fórmula C₂H₆O. Que tipo de isomeria é essa?", a: "<strong>Isomeria de função.</strong> Um é álcool (—OH) e o outro é éter (C—O—C). Funções diferentes, mesma fórmula molecular." },
+      { q: "Aldeído e cetona podem ser isômeros. Por que?", a: "Ambos têm o grupo carbonila (C=O), mas o aldeído fica na extremidade (—CHO) e a cetona no interior (R—CO—R). Com a mesma fórmula molecular, são <strong>isômeros de função</strong>." },
+      { q: "Ácido carboxílico e éster são isômeros de qual tipo?", a: "<strong>Isomeria de função.</strong> Ambos têm a fórmula geral CₙH₂ₙO₂, mas o ácido tem —COOH e o éster tem —COO—." },
+      { q: "Pentano linear e 2-metilbutano são isômeros de qual tipo?", a: "<strong>Isomeria de cadeia.</strong> Mesma fórmula C₅H₁₂, mas um tem cadeia linear e o outro ramificada." },
+      { q: "Cadeia aberta e cadeia fechada podem ser isômeros. Que tipo?", a: "<strong>Isomeria de cadeia.</strong> Ex: butano (aberta) e ciclobutano (fechada) — ambos C₄H₈." },
+      { q: "Butan-2-ol e butan-3-ol são isômeros de qual tipo?", a: "<strong>Isomeria de posição.</strong> Mesma função (álcool), mesma cadeia (butano), mas o grupo OH está em posições diferentes (C2 ou C3)." },
+      { q: "O que é metameria?", a: "Isomeria em <strong>cadeias com heteroátomo</strong> (O, N, S...) onde há compensação de carbonos de cada lado do heteroátomo. Ex: etóxi-etano (2C+O+2C) ↔ metóxi-propano (1C+O+3C)." },
+      { q: "Metameria é um subtipo de qual isomeria?", a: "É considerada um subtipo de <strong>isomeria de cadeia</strong> (ou posição), específico para cadeias heterogêneas com heteroátomo." },
+      { q: "Quais são os 3 fatores que determinam T.F. e T.E. em compostos orgânicos?", a: "<strong>1.</strong> Interação molecular (mais importante)<br><strong>2.</strong> Massa molar<br><strong>3.</strong> Superfície de contato<br>Analise sempre nessa ordem!" },
+      { q: "Qual a ordem de intensidade crescente das interações moleculares?", a: "<strong>D.I.</strong> (dipolo induzido) < <strong>D.P.</strong> (dipolo permanente) < <strong>Int. de H</strong> (ligação de H) < <strong>Íon-dipolo</strong>" },
+      { q: "Por que o etanol tem T.E. maior que o éter dimetílico (mesma fórmula C₂H₆O)?", a: "O etanol tem <strong>interação de H</strong> (H ligado ao O) — mais intensa. O éter só tem <strong>dipolo permanente</strong>. Interação mais forte → maior T.E." },
+      { q: "Quando ocorre interação de hidrogênio (ligação de H)?", a: "Quando o H está ligado diretamente a <strong>F, O ou N</strong> — elementos muito eletronegativos. Exemplos: álcoois (OH), ácidos (COOH), aminas (NH)." },
+      { q: "Com interações iguais, como comparar T.E. entre dois compostos?", a: "Pelo <strong>critério 2: massa molar</strong>. O composto de maior massa molar terá maior T.E., pois tem mais elétrons e portanto forças de London mais intensas." },
+      { q: "Com massa e interações iguais, como comparar T.E.?", a: "Pela <strong>superfície de contato</strong> (critério 3). Cadeia linear > ramificada em T.E., pois tem maior superfície de contato e mais interações simultâneas." },
+      { q: "A regra de solubilidade em química orgânica é:", a: "<strong>Semelhante dissolve semelhante.</strong> Polar dissolve em polar (água). Apolar dissolve em apolar (petróleo, éter)." },
+      { q: "Quantos carbonos uma interação de H consegue polarizar?", a: "Até <strong>3 carbonos</strong>. Já uma interação dipolo/dipolo (D.P.) consegue polarizar apenas até <strong>2 carbonos</strong>." },
+      { q: "Por que o etanol é solúvel em água, mas o hexanol não é?", a: "O etanol tem 2C: a interação de H (OH) consegue polarizar os 2C → solúvel. O hexanol tem 6C: a parte apolar (4C extras) domina → insolúvel." },
+      { q: "Qual função orgânica tem maior T.E. para cadeias de mesmo tamanho: ácido carboxílico ou álcool?", a: "<strong>Ácido carboxílico</strong>. O grupo COOH faz duas interações de H por molécula (do OH e do C=O), mais intensas que o álcool que faz apenas uma." }
+    ];
+
+    let fcArr = [...fcData], fcIdx = 0;
+
+    function fcRender() {
+      document.getElementById('fc-q').innerHTML = fcArr[fcIdx].q;
+      document.getElementById('fc-a').innerHTML = fcArr[fcIdx].a;
+      document.getElementById('fc-cnt').textContent = `${fcIdx + 1} / ${fcArr.length}`;
+      document.getElementById('fc-in').classList.remove('flip');
+    }
+
+    function fcFlip() {
+      document.getElementById('fc-in').classList.toggle('flip');
+    }
+
+    function fcNext() {
+      fcIdx = (fcIdx + 1) % fcArr.length;
+      fcRender();
+    }
+
+    function fcPrev() {
+      fcIdx = (fcIdx - 1 + fcArr.length) % fcArr.length;
+      fcRender();
+    }
+
+    function fcShuf() {
+      fcArr = [...fcData].sort(() => Math.random() - .5);
+      fcIdx = 0;
+      fcRender();
+    }
+
+    function fcReset() {
+      fcArr = [...fcData];
+      fcIdx = 0;
+      fcRender();
+    }
+
+    fcRender();
+
+    // QUIZ
+    const qData = [
+      { q: "CH₃CH₂OH (etanol) e CH₃OCH₃ (éter dimetílico) têm a mesma fórmula molecular C₂H₆O. Que tipo de isomeria é essa?", opts: ["Isomeria de cadeia", "Isomeria de posição", "Isomeria de função", "Metameria"], c: 2, e: "Funções diferentes (álcool e éter) com a mesma fórmula molecular → isomeria de função." },
+      { q: "Pentano (C—C—C—C—C) e 2-metilbutano (C—C—C—C com ramificação no C2) têm fórmula C₅H₁₂. Qual o tipo de isomeria?", opts: ["Função", "Cadeia", "Posição", "Metameria"], c: 1, e: "Mesma função (alcano), mesma fórmula, mas estrutura da cadeia diferente (linear vs ramificada) → isomeria de cadeia." },
+      { q: "Butan-2-ol e butan-3-ol têm mesma função e mesma cadeia. O grupo OH está em posições diferentes. Qual o tipo de isomeria?", opts: ["Função", "Cadeia", "Posição", "Metameria"], c: 2, e: "Mesma função, mesma cadeia, mas o grupo OH muda de posição → isomeria de posição." },
+      { q: "Etóxi-etano (CH₃CH₂—O—CH₂CH₃) e metóxi-propano (CH₃—O—CH₂CH₂CH₃) são isômeros de:", opts: ["Função", "Posição", "Cadeia / Metameria", "Espacial"], c: 2, e: "Mesma função (éter), mesma fórmula, mas a distribuição de carbonos ao redor do oxigênio muda → metameria (subtipo de isomeria de cadeia)." },
+      { q: "Ácido propanoico (C₂H₅COOH) e acetato de metila (CH₃COOCH₃) têm fórmula C₃H₆O₂. São isômeros de:", opts: ["Posição", "Cadeia", "Função", "Metameria"], c: 2, e: "Funções diferentes — ácido carboxílico (—COOH) e éster (—COO—) — com a mesma fórmula molecular → isomeria de função." },
+      { q: "Para comparar T.F. e T.E. entre compostos orgânicos, qual fator deve ser analisado PRIMEIRO?", opts: ["Massa molar", "Superfície de contato", "Interação molecular", "Polaridade do solvente"], c: 2, e: "A interação molecular é o fator mais importante. Só passe ao critério 2 (massa molar) se as interações forem iguais." },
+      { q: "Qual a ordem crescente de intensidade das interações moleculares?", opts: ["D.P. < D.I. < Int. H < Íon-dipolo", "D.I. < D.P. < Int. H < Íon-dipolo", "Int. H < D.I. < D.P. < Íon-dipolo", "D.I. < Int. H < D.P. < Íon-dipolo"], c: 1, e: "Dipolo induzido (D.I.) < Dipolo permanente (D.P.) < Interação de H < Íon-dipolo. Interações mais fortes → maiores T.F. e T.E." },
+      { q: "Por que o etanol tem T.E. maior que o éter dimetílico, sabendo que têm a mesma fórmula C₂H₆O?", opts: ["O etanol tem maior massa molar", "O etanol tem interação de H (OH), mais forte que o dipolo permanente do éter", "O éter é apolar", "O etanol tem maior cadeia"], c: 1, e: "O etanol tem OH → ligação de H (intensa). O éter tem C—O—C sem H no oxigênio → só dipolo permanente. Interação mais forte = maior T.E." },
+      { q: "Dois alcanos têm a mesma interação D.I. Um tem 8 carbonos e o outro tem 5. Qual tem maior T.E.?", opts: ["O de 5C, pois é menor", "São iguais, pois têm a mesma interação", "O de 8C, pois tem maior massa molar", "Depende do solvente"], c: 2, e: "Com interações iguais, o critério 2 entra: maior massa molar → mais interações simultâneas → maior T.E. O alcano de 8C tem maior massa." },
+      { q: "Heptano (linear) e 2,3-dimetilpentano (ramificado) têm fórmula C₇H₁₆. Mesma interação e mesma massa. Qual tem maior T.E.?", opts: ["2,3-dimetilpentano, pois é mais compacto", "Heptano, pois tem maior superfície de contato", "São iguais", "Depende da temperatura"], c: 1, e: "Com interação e massa iguais, entra o critério 3: superfície de contato. A cadeia linear (heptano) tem maior superfície de contato → mais interações simultâneas → maior T.E." },
+      { q: "Qual interação está presente no etanol (CH₃CH₂OH)?", opts: ["Apenas dipolo induzido", "Dipolo permanente e dipolo induzido", "Interação de hidrogênio (H no O)", "Íon-dipolo"], c: 2, e: "O etanol tem H diretamente ligado ao O → interação de hidrogênio. Essa é a interação mais intensa após íon-dipolo." },
+      { q: "A interação de hidrogênio ocorre quando o H está ligado a qual tipo de átomo?", opts: ["Qualquer não-metal", "F, O ou N (muito eletronegativos)", "C apenas", "Metais"], c: 1, e: "A interação de H ocorre apenas quando o H está ligado a F, O ou N — elementos com alta eletronegatividade e par de elétrons livres." },
+      { q: "A regra de solubilidade em química orgânica diz que:", opts: ["Polar dissolve em apolar", "Semelhante dissolve semelhante (polar em polar, apolar em apolar)", "Apolar dissolve em água", "Todos os orgânicos são solúveis em água"], c: 1, e: "'Semelhante dissolve semelhante.' Compostos polares (álcool, ácidos) dissolvem em água (polar). Apolares (alcanos, gorduras) dissolvem em derivados de petróleo (apolares)." },
+      { q: "Uma interação de H (como do OH) consegue polarizar até quantos carbonos da cadeia?", opts: ["1 carbono", "2 carbonos", "3 carbonos", "5 carbonos"], c: 2, e: "Cada interação de H consegue polarizar até 3 carbonos. Já o dipolo/dipolo (D.P.) polariza até 2 carbonos apenas." },
+      { q: "Por que o etanol é solúvel em água mas o hexanol não?", opts: ["Etanol é apolar", "Hexanol tem interação de H mais forte", "Etanol tem 2C (polarizados pelo OH). Hexanol tem 6C: 3C além do limite do OH ficam apolares", "Hexanol tem maior massa"], c: 2, e: "A interação de H do OH polariza até 3C. O etanol tem 2C → totalmente polarizado. O hexanol tem 6C → os 3C extras ficam apolares, tornando a molécula predominantemente apolar e insolúvel." },
+      { q: "Entre propanal (aldeído) e propan-2-ona (cetona), qual tem maior T.E.?", opts: ["Propanal, pois tem H no carbono da carbonila", "Propan-2-ona, pois a carbonila está no meio", "São iguais, pois têm a mesma fórmula e interação D.P.", "Propanal, pois a carbonila está na ponta"], c: 2, e: "Ambos têm fórmula C₃H₆O e interação dipolo permanente (D.P.) de mesma intensidade, além de mesma massa e semelhante superfície de contato → T.E. muito próximas (praticamente iguais)." },
+      { q: "Aldeído e cetona de mesma cadeia têm que tipo de interação intermolecular?", opts: ["Interação de H", "Dipolo induzido", "Dipolo permanente (C=O é polar)", "Íon-dipolo"], c: 2, e: "A carbonila (C=O) é polar, gerando dipolo permanente (D.P.). Não há H ligado ao O → sem interação de H." },
+      { q: "Para que etanol e propanoato de metila sejam isômeros, o que deve ser igual?", opts: ["O tipo de função", "A cadeia carbônica", "A fórmula molecular", "As propriedades físicas"], c: 2, e: "Isômeros compartilham a mesma fórmula molecular. Funções, cadeias e propriedades podem ser diferentes — é justamente isso que os torna isômeros e não o mesmo composto." },
+      { q: "A metameria ocorre especificamente em compostos com:", opts: ["Anel benzênico", "Heteroátomo na cadeia (O, N, S...)", "Dupla ligação", "Apenas em álcoois"], c: 1, e: "Metameria é isomeria específica de cadeias heterogêneas — aquelas com heteroátomo (O, N, S). A compensação de carbonos ocorre ao redor desse heteroátomo." },
+      { q: "Um composto tem T.E. mais alta que seu isômero de função. Qual a razão mais provável?", opts: ["É mais pesado", "Tem cadeia mais longa", "Tem interação molecular mais intensa", "É mais solúvel em água"], c: 2, e: "O primeiro critério de comparação é a interação molecular. Se um isômero de função tem T.E. maior, provavelmente tem interação mais intensa (ex: álcool com int. de H vs éter com D.P. apenas)." }
+    ];
+
+    let qi = 0, sc = 0, ord = [...Array(qData.length).keys()].sort(() => Math.random() - .5), answered = false;
+
+    function qRender() {
+      const q = qData[ord[qi]];
+      document.getElementById('qlbl').textContent = `Questão ${qi + 1} de ${qData.length}`;
+      document.getElementById('qprog').style.width = `${(qi / qData.length) * 100 + 5}%`;
+      document.getElementById('qtxt').textContent = q.q;
+      const el = document.getElementById('qopts');
+      el.innerHTML = '';
+      q.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.className = 'q-opt';
+        b.innerHTML = `<span class="ltr">${'ABCD'[i]}</span><span>${o}</span>`;
+        b.onclick = () => qAns(i, q.c, q.e);
+        el.appendChild(b);
+      });
+      document.getElementById('qfb').className = 'q-fb';
+      document.getElementById('qfb').innerHTML = '';
+      document.getElementById('qnxt').style.display = 'none';
+      document.getElementById('scbox').className = 'score-box';
+      answered = false;
+    }
+
+    function qAns(ch, co, exp) {
+      if (answered) return;
+      answered = true;
+      const btns = document.querySelectorAll('.q-opt');
+      btns.forEach((b, i) => {
+        if (i === co) b.classList.add('ok');
+        else b.classList.add('off');
+      });
+      if (ch === co) {
+        sc++;
+        btns[ch].classList.remove('off');
+        btns[ch].classList.add('ok');
+        document.getElementById('qfb').className = 'q-fb show fb-ok';
+        document.getElementById('qfb').innerHTML = '✅ <strong>Correto!</strong> ' + exp;
+      } else {
+        btns[ch].classList.remove('off');
+        btns[ch].classList.add('no');
+        document.getElementById('qfb').className = 'q-fb show fb-no';
+        document.getElementById('qfb').innerHTML = '❌ <strong>Errado.</strong> ' + exp;
+      }
+      document.getElementById('qnxt').style.display = '';
+    }
+
+    function qNext() {
+      qi++;
+      qi >= qData.length ? qScore() : qRender();
+    }
+
+    function qScore() {
+      document.getElementById('qlbl').textContent = '';
+      document.getElementById('qtxt').textContent = '';
+      document.getElementById('qopts').innerHTML = '';
+      document.getElementById('qfb').className = 'q-fb';
+      document.getElementById('qnxt').style.display = 'none';
+      document.getElementById('qprog').style.width = '100%';
+      const pct = Math.round((sc / qData.length) * 100);
+      document.getElementById('scnum').textContent = sc;
+      document.getElementById('scsub').textContent = `de ${qData.length} questões · ${pct}%`;
+      const msgs = [
+        [90, '🌟 Excelente! Você domina o conteúdo.'],
+        [70, '🎉 Muito bem! Revise os erros.'],
+        [50, '📚 Bom esforço! Releia as explicações.'],
+        [0, '💪 Continue estudando!']
+      ];
+      document.getElementById('scmsg').textContent = msgs.find(m => pct >= m[0])[1];
+      document.getElementById('scbox').className = 'score-box show';
+    }
+
+    function qRestart() {
+      qi = 0;
+      sc = 0;
+      ord = [...Array(qData.length).keys()].sort(() => Math.random() - .5);
+      qRender();
+    }
+
+    qRender();
+  </script>
+</body>
+</html>
